@@ -1,15 +1,3 @@
-function initStyles() {
-  const newStyles = new CSSStyleSheet();
-  let parts = [];
-  parts.push(`
-`);
-
-  const combined = parts.join("\n");
-  // console.log(combined);
-  newStyles.replaceSync(combined);
-  document.adoptedStyleSheets.push(newStyles);
-}
-
 function randMinusItem(array, item) {
   const index = array.indexOf(item);
   const items = index > -1 ? array.toSpliced(index, 1) : array;
@@ -18,12 +6,10 @@ function randMinusItem(array, item) {
   ];
 }
 
-/*
 function randInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-*/
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -34,7 +20,6 @@ function setProp(key, value) {
 
 window.PageContent = class {
   async bittyInit() {
-    initStyles();
     this.boxes = [...document.querySelectorAll(`svg`)];
     this.boxes.forEach((box) => {
       box.classList.add(`inactive`);
@@ -50,6 +35,7 @@ window.PageContent = class {
     this.moving[0] = randMinusItem(this.boxes, this.moving[0]);
     this.moving[1].classList.remove("speed");
     this.moving[0].classList.add("speed");
+    this.moving[0].style.stroke = "red";
     await sleep(100);
     this.moving[0].classList.add("active");
     await sleep(1600);
