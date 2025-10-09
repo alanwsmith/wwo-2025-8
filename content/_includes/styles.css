@@ -1,11 +1,25 @@
 .container {
-  /*
   overflow: clip;
-  */
   position: relative;
   height: 26rem;
 }
 
-.box {
+svg {
   position: absolute;
+  width: 20rem;
+  height: 20rem;
+}
+
+.inactive {
+  top: -20rem;
+}
+
+.speed {
+  background-color: var(--background);
+  transition: top 1200ms ease-in;
+  z-index: 1000;
+}
+
+.active {
+  top: 4rem;
 }

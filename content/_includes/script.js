@@ -2,24 +2,6 @@ function initStyles() {
   const newStyles = new CSSStyleSheet();
   let parts = [];
   parts.push(`
-.box {
- padding: 30px;
-}
-
-.inactive {
-  top: -20rem;
-}
-
-.speed {
-  background-color: red;
-  transition: top 1200ms ease-in;
-  z-index: 1000;
-}
-
-.active {
-  top: 20rem;
-  left: 5rem;
-}
 `);
 
   const combined = parts.join("\n");
@@ -53,9 +35,7 @@ function setProp(key, value) {
 window.PageContent = class {
   async bittyInit() {
     initStyles();
-    this.boxes = [...Array(8)].map((_, index) => {
-      return document.querySelector(`.box-${index}`);
-    });
+    this.boxes = [...document.querySelectorAll(`svg`)];
     this.boxes.forEach((box) => {
       box.classList.add(`inactive`);
     });
@@ -74,7 +54,6 @@ window.PageContent = class {
     this.moving[0].classList.add("active");
     await sleep(1600);
     this.moving[1].classList.remove("active");
-
     await sleep(1800);
     this.tickUpdate();
 
