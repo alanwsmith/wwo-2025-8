@@ -31,16 +31,22 @@ window.PageContent = class {
   }
 
   async tickUpdate() {
+    const l = randInt(60, 90);
+    const c = randInt(0, 120);
+    const h = randInt(0, 360);
     this.moving[1] = this.moving[0];
     this.moving[0] = randMinusItem(this.boxes, this.moving[0]);
     this.moving[1].classList.remove("speed");
     this.moving[0].classList.add("speed");
-    this.moving[0].style.stroke = "red";
+    this.moving[0].style.stroke = `lch(${l}% ${c} ${h})`;
     await sleep(100);
     this.moving[0].classList.add("active");
-    await sleep(1600);
+    await sleep(1500);
     this.moving[1].classList.remove("active");
-    await sleep(1800);
+    this.moving[0].classList.add("smaller");
+    await sleep(100);
+    this.moving[1].classList.remove("smaller");
+    await sleep(1600);
     this.tickUpdate();
 
     // this.pointers[1] = this.pointers[0];

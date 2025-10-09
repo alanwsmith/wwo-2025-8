@@ -6,20 +6,29 @@
 
 svg {
   position: absolute;
-  width: 20rem;
-  height: 20rem;
+  width: 26rem;
+  height: 26rem;
 }
 
 .inactive {
-  top: -20rem;
+  bottom: 50rem;
+  left: 2rem;
 }
 
 .speed {
   background-color: var(--background);
-  transition: top 1200ms ease-in;
+  transition: 
+    width 1900ms linear,
+    left 1900ms linear,
+    bottom 1200ms ease-in;
   z-index: 1000;
 }
 
 .active {
-  top: 4rem;
+  bottom: 0rem;
+}
+
+.smaller {
+  width: 18rem;
+  left: 5rem;
 }
