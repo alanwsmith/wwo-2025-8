@@ -1,0 +1,11 @@
+.container {
+  /*
+  overflow: clip;
+  */
+  position: relative;
+  height: 26rem;
+}
+
+.box {
+  position: absolute;
+}
