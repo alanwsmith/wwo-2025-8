@@ -14,10 +14,6 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function setProp(key, value) {
-  document.documentElement.style.setProperty(key, value);
-}
-
 window.PageContent = class {
   async bittyInit() {
     this.boxes = [...document.querySelectorAll(`svg`)];
@@ -48,32 +44,5 @@ window.PageContent = class {
     this.moving[1].classList.remove("smaller");
     await sleep(1600);
     this.tickUpdate();
-
-    // this.pointers[1] = this.pointers[0];
-    // this.pointers[0] = randMinusItem(this.boxes, this.pointers[0]);
-    // this.boxes.forEach((box) => {
-    // });
-
-    // setProp(`${this.pointers[0]}-top`, "8rem");
-    // setProp(`--box-${this.pointers[0]}-left`, "10rem");
-    // setProp(`--box-${this.currentBox}-width`, "10rem");
   }
-
-  // console.log(this.pointers);
-  // setProp(`--box-${this.currentBox}-top`, "8rem");
-  // setProp(`--box-${this.currentBox}-left`, "10rem");
-  // setProp(`--box-${this.currentBox}-width`, "10rem");
-  // console.log(this.currentBox);
-  // console.log("ticking update");
-  // this.api.forward(null, "update");
-
-  // prep(_event, el) {
-  //   const num = parseInt(el.dataset.num, 10);
-  //   if (num === this.pointers[1]) {
-  //     setProp(`--box-${this.pointers[1]}-top`, "28rem");
-  //   } else {
-  //     console.log(`${num} - ${this.pointers[1]}`);
-  //     // setProp(`--box-${this.pointers[1]}-top`, "40rem");
-  //   }
-  // }
 };
